@@ -11,6 +11,7 @@ Written for both people and AI coding assistants working on this repo — read t
   building (eggcell.vercel.app). Logo: `src/assets/client-inkqubo.webp`, taken from that app's `/brand/inkqubo/wordmark.png`.
 - Logos in the strip can now leave out `to`: they show as a plain tile with no link. iNkqubo has no case page yet, by request;
   add `to: "/work/<slug>"` (and a case in `src/data/cases.ts`) when it does.
+- Logos can take an optional `caption`, shown in small spaced letters under the logo. iNkqubo uses it for "consulting".
 
 ---
 

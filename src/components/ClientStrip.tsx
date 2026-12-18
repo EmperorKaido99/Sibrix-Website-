@@ -8,17 +8,24 @@ import inkquboLogo from "@/assets/client-inkqubo.webp";
 // (one marquee per page). Each logo sits on a tile that suits it (Easy Scribe is designed for light
 // backgrounds, CrimeSpots for dark). Pauses on hover; static for reduced motion (see .logo-marquee in index.css).
 // A logo without `to` shows as a plain tile (no case page yet).
-type Logo = { name: string; src: string; width: number; height: number; to?: string; tile: string };
+type Logo = { name: string; src: string; width: number; height: number; to?: string; tile: string; caption?: string };
 
 const LOGOS: Logo[] = [
   { name: "Easy Scribe by Easy Chats", src: TESTIMONIALS[0].logo, width: 1140, height: 244, to: "/work/easy-scribe", tile: "bg-paper ring-1 ring-navy/10" },
   { name: "CrimeSpots", src: crimeSpotsLogo, width: 0, height: 0, to: "/work/crimespots", tile: "bg-[#0d0e12]" },
-  { name: "iNkqubo Consultancy", src: inkquboLogo, width: 677, height: 162, tile: "bg-paper ring-1 ring-navy/10" },
+  { name: "iNkqubo Consultancy", src: inkquboLogo, width: 677, height: 162, tile: "bg-paper ring-1 ring-navy/10", caption: "consulting" },
 ];
 
 const Tile = ({ logo, hidden }: { logo: Logo; hidden?: boolean }) => {
   const className = `logo-tile flex h-24 w-[300px] shrink-0 items-center justify-center px-8 ${logo.tile}`;
-  const img = <img src={logo.src} alt="" loading="lazy" decoding="async" className="max-h-14 w-auto max-w-full object-contain" />;
+  const img = logo.caption ? (
+    <span className="flex flex-col items-center gap-1">
+      <img src={logo.src} alt="" loading="lazy" decoding="async" className="max-h-10 w-auto max-w-full object-contain" />
+      <span className="text-[11px] font-medium tracking-[0.35em] text-navy/70">{logo.caption}</span>
+    </span>
+  ) : (
+    <img src={logo.src} alt="" loading="lazy" decoding="async" className="max-h-14 w-auto max-w-full object-contain" />
+  );
   if (!logo.to) {
     return (
       <div className={className} aria-hidden={hidden || undefined} role={hidden ? undefined : "img"} aria-label={hidden ? undefined : logo.name}>
