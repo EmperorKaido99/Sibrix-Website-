@@ -40,6 +40,12 @@ export const PAGES: PageMeta[] = [
       "How Sibrix conceptualised and built Easy Scribe for Easy Chats Projects: a streamlined workflow, visibility of job progress and less repetitive administration.",
   },
   {
+    path: "/work/inkqubo",
+    title: "iNkqubo Consulting case study | Sibrix Group",
+    description:
+      "How Sibrix is building iNkqubo: a members platform connecting South African women in business with knowledge, expert guidance and a network.",
+  },
+  {
     path: "/services",
     title: "Services: business automation & IT support | Sibrix Group",
     description:

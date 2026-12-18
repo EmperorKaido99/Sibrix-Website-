@@ -1,5 +1,6 @@
 import easyScribeLogo from "@/assets/client-easy-scribe.webp";
 import crimeSpotsLogo from "@/assets/product-crimespots-logo.webp";
+import inkquboLogo from "@/assets/client-inkqubo.webp";
 import { TESTIMONIALS } from "@/data/testimonials";
 import { CRIMESPOTS_VIDEO } from "@/lib/media";
 
@@ -9,6 +10,9 @@ import { CRIMESPOTS_VIDEO } from "@/lib/media";
  *
  * FACTS ONLY. Every statement must come from the client, the live product or Sibrix. Never invent features,
  * technology, timelines or figures. Leave optional fields out until they are confirmed.
+ *
+ * INKQUBO: in development, no public link yet. Facts come from the client's brief and the build in progress.
+ * Add `link` when it launches, and results only once there are real ones.
  *
  * EASY SCRIBE, TO CONFIRM WITH SIBRIX: what the platform does (main features), the technology used, when it went live,
  * any measurable results (time saved, turnaround, volume), and a screenshot that Easy Chats is happy to publish.
@@ -75,7 +79,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "For the business, the value is tangible: working more productively, managing costs better and having the capacity to deliver more profitable projects.",
     ],
     difference: { quote: easyScribeQuote.quote, attribution: easyScribeQuote.attribution },
-    related: ["crimespots"],
+    related: ["crimespots", "inkqubo"],
   },
   {
     slug: "crimespots",
@@ -118,7 +122,46 @@ export const CASE_STUDIES: CaseStudy[] = [
       text: "CrimeSpots is live today. Open it to see incidents across Cape Town on the map in real time.",
     },
     link: { href: "https://crimespots.vercel.app/", label: "Visit CrimeSpots" },
-    related: ["easy-scribe"],
+    related: ["easy-scribe", "inkqubo"],
+  },
+  {
+    slug: "inkqubo",
+    name: "iNkqubo Consulting",
+    client: "iNkqubo Consultancy",
+    logo: inkquboLogo,
+    logoAlt: "iNkqubo",
+    logoTile: "bg-paper",
+    headline: "A digital home for women in business",
+    subline: "A members platform for iNkqubo Consultancy, connecting South African businesswomen with knowledge, guidance and each other. In development with Sibrix.",
+    needed: [
+      "iNkqubo Consultancy wanted one central place where women in business could find consulting help: book time with experts, ask business questions and learn, instead of searching for support on their own.",
+    ],
+    helped: [
+      "Sibrix ran the discovery with iNkqubo, turned a long first conversation into a clear set of requirements, and recommended a website alongside the app so members can reach it from any device. Sibrix is now designing and building the platform.",
+    ],
+    change: [
+      "One home for business knowledge and expert guidance",
+      "A clear path through operations, marketing and finance",
+      "People to ask along the way",
+      "A network of women entrepreneurs",
+      "Members-only access, opened once membership is approved",
+    ],
+    overview: [
+      "iNkqubo exists to widen entrepreneurial opportunity for women in South Africa. It serves aspiring businesswomen, start-up founders and established owners, with particular attention to women's initiatives in townships.",
+      "Business problems are hard to solve alone, and access to advice and opportunity is uneven. The platform needed to bring education, consultation, collaboration and networking together in one place.",
+    ],
+    solution: [
+      "Visitors can learn about iNkqubo and apply to become members. Membership is approved before the members area opens, so the community stays trusted.",
+      "Inside, members get structured guidance across operations, marketing and finance, with access to experts and to each other.",
+    ],
+    benefits: [
+      "For members, it means not having to figure out a business alone: knowledge, guidance and a network in one trusted space.",
+      "For iNkqubo, it means one platform to run its community and consulting, instead of scattered messages and spreadsheets.",
+    ],
+    difference: {
+      text: "iNkqubo is in development and not public yet. The link to the live platform will be added here when it launches.",
+    },
+    related: ["easy-scribe", "crimespots"],
   },
 ];
 

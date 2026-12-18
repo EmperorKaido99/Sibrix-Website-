@@ -37,6 +37,7 @@ export const AppRoutes = () => (
       <Route path="/work" element={<WorkPage />} />
       <Route path="/work/crimespots" element={<CaseStudyPage slug="crimespots" />} />
       <Route path="/work/easy-scribe" element={<CaseStudyPage slug="easy-scribe" />} />
+      <Route path="/work/inkqubo" element={<CaseStudyPage slug="inkqubo" />} />
       <Route path="/services" element={<ServicesPage />} />
       <Route path="/packages" element={<PackagesPage />} />
       <Route path="/contact" element={<Navigate to="/#cta" replace />} />

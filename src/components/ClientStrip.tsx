@@ -13,7 +13,7 @@ type Logo = { name: string; src: string; width: number; height: number; to?: str
 const LOGOS: Logo[] = [
   { name: "Easy Scribe by Easy Chats", src: TESTIMONIALS[0].logo, width: 1140, height: 244, to: "/work/easy-scribe", tile: "bg-paper ring-1 ring-navy/10" },
   { name: "CrimeSpots", src: crimeSpotsLogo, width: 0, height: 0, to: "/work/crimespots", tile: "bg-[#0d0e12]" },
-  { name: "iNkqubo Consultancy", src: inkquboLogo, width: 677, height: 162, tile: "bg-paper ring-1 ring-navy/10", caption: "consulting" },
+  { name: "iNkqubo Consultancy", src: inkquboLogo, width: 677, height: 162, to: "/work/inkqubo", tile: "bg-paper ring-1 ring-navy/10", caption: "consulting" },
 ];
 
 const Tile = ({ logo, hidden }: { logo: Logo; hidden?: boolean }) => {

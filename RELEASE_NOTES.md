@@ -5,6 +5,14 @@ Written for both people and AI coding assistants working on this repo — read t
 
 ---
 
+## 2026-12-19 — iNkqubo case study (`/work/inkqubo`)
+
+- New case study in `src/data/cases.ts`, route in `App.tsx`, SEO entry in `src/seo/pages.ts`, sitemap entry. The strip tile now opens it.
+- Written only from the client's brief and the build in progress. No live link and no results yet, by request: the page says
+  it is in development. Add `link` when it launches. Easy Scribe and CrimeSpots now list it under related work.
+
+---
+
 ## 2026-12-19 — iNkqubo Consultancy added to "Built by Sibrix"
 
 - New logo tile in the home page strip (`ClientStrip.tsx`) for iNkqubo Consultancy, the women-in-business platform Sibrix is
