@@ -5,6 +5,15 @@ Written for both people and AI coding assistants working on this repo — read t
 
 ---
 
+## 2026-12-19 — iNkqubo Consultancy added to "Built by Sibrix"
+
+- New logo tile in the home page strip (`ClientStrip.tsx`) for iNkqubo Consultancy, the women-in-business platform Sibrix is
+  building (eggcell.vercel.app). Logo: `src/assets/client-inkqubo.webp`, taken from that app's `/brand/inkqubo/wordmark.png`.
+- Logos in the strip can now leave out `to`: they show as a plain tile with no link. iNkqubo has no case page yet, by request;
+  add `to: "/work/<slug>"` (and a case in `src/data/cases.ts`) when it does.
+
+---
+
 ## 2026-11-17 — Founder card redesigned (branch `automation-led`)
 
 - `TeamSection` now renders a wide founder card when there is one team member (two panels: navy identity panel with a large green

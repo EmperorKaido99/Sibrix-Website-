@@ -2,26 +2,42 @@ import { Link } from "react-router-dom";
 import AnimateOnScroll from "./AnimateOnScroll";
 import { TESTIMONIALS } from "@/data/testimonials";
 import crimeSpotsLogo from "@/assets/product-crimespots-logo.webp";
+import inkquboLogo from "@/assets/client-inkqubo.webp";
 
 // Home, directly under the hero: "Built by Sibrix" with the logos of real work scrolling slowly
 // (one marquee per page). Each logo sits on a tile that suits it (Easy Scribe is designed for light
 // backgrounds, CrimeSpots for dark). Pauses on hover; static for reduced motion (see .logo-marquee in index.css).
-const LOGOS = [
+// A logo without `to` shows as a plain tile (no case page yet).
+type Logo = { name: string; src: string; width: number; height: number; to?: string; tile: string };
+
+const LOGOS: Logo[] = [
   { name: "Easy Scribe by Easy Chats", src: TESTIMONIALS[0].logo, width: 1140, height: 244, to: "/work/easy-scribe", tile: "bg-paper ring-1 ring-navy/10" },
   { name: "CrimeSpots", src: crimeSpotsLogo, width: 0, height: 0, to: "/work/crimespots", tile: "bg-[#0d0e12]" },
+  { name: "iNkqubo Consultancy", src: inkquboLogo, width: 677, height: 162, tile: "bg-paper ring-1 ring-navy/10" },
 ];
 
-const Tile = ({ logo, hidden }: { logo: (typeof LOGOS)[number]; hidden?: boolean }) => (
-  <Link
-    to={logo.to}
-    tabIndex={hidden ? -1 : undefined}
-    aria-hidden={hidden || undefined}
-    aria-label={hidden ? undefined : `${logo.name}: view the work`}
-    className={`logo-tile flex h-24 w-[300px] shrink-0 items-center justify-center px-8 ${logo.tile}`}
-  >
-    <img src={logo.src} alt="" loading="lazy" decoding="async" className="max-h-14 w-auto max-w-full object-contain" />
-  </Link>
-);
+const Tile = ({ logo, hidden }: { logo: Logo; hidden?: boolean }) => {
+  const className = `logo-tile flex h-24 w-[300px] shrink-0 items-center justify-center px-8 ${logo.tile}`;
+  const img = <img src={logo.src} alt="" loading="lazy" decoding="async" className="max-h-14 w-auto max-w-full object-contain" />;
+  if (!logo.to) {
+    return (
+      <div className={className} aria-hidden={hidden || undefined} role={hidden ? undefined : "img"} aria-label={hidden ? undefined : logo.name}>
+        {img}
+      </div>
+    );
+  }
+  return (
+    <Link
+      to={logo.to}
+      tabIndex={hidden ? -1 : undefined}
+      aria-hidden={hidden || undefined}
+      aria-label={hidden ? undefined : `${logo.name}: view the work`}
+      className={className}
+    >
+      {img}
+    </Link>
+  );
+};
 
 const ClientStrip = () => {
   // Enough copies to fill wide screens; the track is duplicated once for a seamless loop.
